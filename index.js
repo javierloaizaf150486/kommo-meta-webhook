@@ -231,7 +231,7 @@ async function sendToMetaCAPI(leadData, eventName) {
           lead_id: String(leadData.id),
           ...(eventName === 'Purchase' && {
             currency: 'MXN',
-            value: 0
+            value: Number(process.env.PURCHASE_VALUE) || 1000
           })
         }
       }
